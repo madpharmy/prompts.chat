@@ -1,4 +1,4 @@
-# AGENTS.md
+﻿# AGENTS.md
 
 > Guidelines for AI coding agents working on this project.
 
@@ -22,45 +22,45 @@
 
 ```
 /
-├── prisma/                 # Database schema and migrations
-│   ├── schema.prisma       # Prisma schema definition
-│   ├── migrations/         # Database migrations
-│   └── seed.ts             # Database seeding script
-├── public/                 # Static assets (logos, favicon)
-├── messages/               # i18n translation files (en.json, es.json, etc.)
-├── src/
-│   ├── app/                # Next.js App Router pages
-│   │   ├── (auth)/         # Auth pages (login, register)
-│   │   ├── [username]/     # User profile pages
-│   │   ├── admin/          # Admin dashboard
-│   │   ├── api/            # API routes
-│   │   ├── categories/     # Category pages
-│   │   ├── prompts/        # Prompt CRUD pages
-│   │   ├── feed/           # User feed
-│   │   ├── discover/       # Discovery page
-│   │   ├── settings/       # User settings
-│   │   └── tags/           # Tag pages
-│   ├── components/         # React components
-│   │   ├── admin/          # Admin-specific components
-│   │   ├── auth/           # Authentication components
-│   │   ├── categories/     # Category components
-│   │   ├── layout/         # Layout components (header, etc.)
-│   │   ├── prompts/        # Prompt-related components
-│   │   ├── providers/      # React context providers
-│   │   ├── settings/       # Settings components
-│   │   └── ui/             # shadcn/ui base components
-│   ├── lib/                # Utility libraries
-│   │   ├── ai/             # AI/OpenAI integration
-│   │   ├── auth/           # NextAuth configuration
-│   │   ├── config/         # Config type definitions
-│   │   ├── i18n/           # Internationalization setup
-│   │   ├── plugins/        # Plugin system (auth, storage)
-│   │   ├── db.ts           # Prisma client instance
-│   │   └── utils.ts        # Utility functions (cn)
-│   └── i18n/               # i18n request handler
-├── prompts.config.ts       # Main application configuration
-├── prompts.csv             # Community prompts data source
-└── package.json            # Dependencies and scripts
+â”œâ”€â”€ prisma/                 # Database schema and migrations
+â”‚   â”œâ”€â”€ schema.prisma       # Prisma schema definition
+â”‚   â”œâ”€â”€ migrations/         # Database migrations
+â”‚   â””â”€â”€ seed.ts             # Database seeding script
+â”œâ”€â”€ public/                 # Static assets (logos, favicon)
+â”œâ”€â”€ messages/               # i18n translation files (en.json, es.json, etc.)
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ app/                # Next.js App Router pages
+â”‚   â”‚   â”œâ”€â”€ (auth)/         # Auth pages (login, register)
+â”‚   â”‚   â”œâ”€â”€ [username]/     # User profile pages
+â”‚   â”‚   â”œâ”€â”€ admin/          # Admin dashboard
+â”‚   â”‚   â”œâ”€â”€ api/            # API routes
+â”‚   â”‚   â”œâ”€â”€ categories/     # Category pages
+â”‚   â”‚   â”œâ”€â”€ prompts/        # Prompt CRUD pages
+â”‚   â”‚   â”œâ”€â”€ feed/           # User feed
+â”‚   â”‚   â”œâ”€â”€ discover/       # Discovery page
+â”‚   â”‚   â”œâ”€â”€ settings/       # User settings
+â”‚   â”‚   â””â”€â”€ tags/           # Tag pages
+â”‚   â”œâ”€â”€ components/         # React components
+â”‚   â”‚   â”œâ”€â”€ admin/          # Admin-specific components
+â”‚   â”‚   â”œâ”€â”€ auth/           # Authentication components
+â”‚   â”‚   â”œâ”€â”€ categories/     # Category components
+â”‚   â”‚   â”œâ”€â”€ layout/         # Layout components (header, etc.)
+â”‚   â”‚   â”œâ”€â”€ prompts/        # Prompt-related components
+â”‚   â”‚   â”œâ”€â”€ providers/      # React context providers
+â”‚   â”‚   â”œâ”€â”€ settings/       # Settings components
+â”‚   â”‚   â””â”€â”€ ui/             # shadcn/ui base components
+â”‚   â”œâ”€â”€ lib/                # Utility libraries
+â”‚   â”‚   â”œâ”€â”€ ai/             # AI/OpenAI integration
+â”‚   â”‚   â”œâ”€â”€ auth/           # NextAuth configuration
+â”‚   â”‚   â”œâ”€â”€ config/         # Config type definitions
+â”‚   â”‚   â”œâ”€â”€ i18n/           # Internationalization setup
+â”‚   â”‚   â”œâ”€â”€ plugins/        # Plugin system (auth, storage)
+â”‚   â”‚   â”œâ”€â”€ db.ts           # Prisma client instance
+â”‚   â”‚   â””â”€â”€ utils.ts        # Utility functions (cn)
+â”‚   â””â”€â”€ i18n/               # i18n request handler
+â”œâ”€â”€ prompts.config.ts       # Main application configuration
+â”œâ”€â”€ prompts.csv             # Community prompts data source
+â””â”€â”€ package.json            # Dependencies and scripts
 ```
 
 ## Commands
@@ -266,3 +266,18 @@ Currently no automated tests. When implementing:
 1. Update `prisma/schema.prisma`
 2. Run `npm run db:migrate` to create migration
 3. Update related TypeScript types if needed
+
+<!-- OPENCLAW-FLEET-INSTRUCTIONS:START -->
+## OpenClaw Fleet Access
+
+- Treat C:\Users\madph\Documents\Projects\openclaw-fleet\registry\nodes.json as the fleet source of truth.
+- Use the openclaw-fleet Codex skill for fleet, SSH, Tailscale, dual-boot, VS Code tunnel, model sync, or node setup work.
+- Z13 Ubuntu native SSH: madpharmy@192.168.1.56.
+- Z13 Ubuntu Tailscale: z13-linux / 100.91.245.35.
+- Prefer LAN SSH while Tailscale SSH requires an extra web check.
+- Before host-specific changes, verify hostname, whoami, and 	ailscale ip -4.
+- Expected Z13 Ubuntu identity: hostname Z13, user madpharmy, Tailscale IP 100.91.245.35.
+- Codex CLI and VS Code are installed on Z13 Ubuntu. Do not print, copy, or commit Codex auth files.
+- Do not reboot machines or change firmware boot order unless Peter explicitly asks for that exact action.
+<!-- OPENCLAW-FLEET-INSTRUCTIONS:END -->
+
