@@ -71,6 +71,9 @@ npm run dev              # Start development server (localhost:3000)
 npm run build            # Build for production (runs prisma generate first)
 npm run start            # Start production server
 npm run lint             # Run ESLint
+npm test                 # Run the Vitest suite once
+npm run test:watch       # Run Vitest in watch mode
+npm run test:coverage    # Run Vitest with coverage
 
 # Database
 npm run db:generate      # Generate Prisma client
@@ -122,7 +125,7 @@ interface MyComponentProps {
 
 export function MyComponent({ title, onAction }: MyComponentProps) {
   const t = useTranslations("namespace");
-  
+
   return (
     <div className="space-y-4">
       <h2 className="text-lg font-semibold">{title}</h2>
@@ -165,7 +168,7 @@ Authentication and storage use a plugin architecture:
 ### Auth Plugins (`src/lib/plugins/auth/`)
 - `credentials.ts` - Email/password authentication
 - `github.ts` - GitHub OAuth
-- `google.ts` - Google OAuth  
+- `google.ts` - Google OAuth
 - `azure.ts` - Microsoft Entra ID
 
 ### Storage Plugins (`src/lib/plugins/storage/`)
@@ -194,7 +197,8 @@ Authentication and storage use a plugin architecture:
 ## Boundaries
 
 ### Always Do
-- Run `npm run lint` before committing
+- Run `npm run lint`, `npm test`, and `npx tsc --noEmit` before any explicitly
+  authorized commit
 - Use existing UI components from `src/components/ui/`
 - Add translations for all user-facing text
 - Follow existing code patterns and file structure
@@ -205,6 +209,8 @@ Authentication and storage use a plugin architecture:
 - Adding new dependencies
 - Modifying authentication flow
 - Changes to `prompts.config.ts` structure
+- Running database migration, push, seed, reset-admin, or setup commands
+- Exercising live OAuth, storage, email, OpenAI, or other external providers
 
 ### Never Do
 - Commit secrets or API keys (use `.env`)
@@ -212,6 +218,10 @@ Authentication and storage use a plugin architecture:
 - Delete existing translations
 - Remove or weaken TypeScript types
 - Hardcode user-facing strings (use i18n)
+- Run database mutation commands before verifying the exact `DATABASE_URL` and
+  receiving explicit authorization for that target
+- Use real OAuth, storage, email, or AI credentials in tests, fixtures, logs,
+  screenshots, or browser automation
 
 ## Environment Variables
 
@@ -239,10 +249,14 @@ OPENAI_API_KEY=         # For AI-powered semantic search
 
 ## Testing
 
-Currently no automated tests. When implementing:
-- Place tests adjacent to source files or in `__tests__/` directories
-- Use descriptive test names
-- Mock external services (database, OAuth)
+Vitest is the supported automated test runner:
+- Run `npm test` for the full non-watch suite.
+- Use `npm run test:watch`, `npm run test:ui`, or `npm run test:coverage` only
+  when their interactive or coverage behavior is useful.
+- Place tests adjacent to source files or in `__tests__/` directories, use
+  descriptive names, and mock database, OAuth, storage, email, and AI providers.
+- A mocked test does not authorize or prove a live database migration,
+  authentication flow, provider call, or deployment.
 
 ## Common Tasks
 
@@ -264,20 +278,7 @@ Currently no automated tests. When implementing:
 
 ### Modifying database schema
 1. Update `prisma/schema.prisma`
-2. Run `npm run db:migrate` to create migration
+2. After explicit approval and exact disposable database verification, run
+   `npm run db:migrate` to create the migration
 3. Update related TypeScript types if needed
-
-<!-- OPENCLAW-FLEET-INSTRUCTIONS:START -->
-## OpenClaw Fleet Access
-
-- Treat C:\Users\madph\Documents\Projects\openclaw-fleet\registry\nodes.json as the fleet source of truth.
-- Use the openclaw-fleet Codex skill for fleet, SSH, Tailscale, dual-boot, VS Code tunnel, model sync, or node setup work.
-- Z13 Ubuntu native SSH: madpharmy@192.168.1.56.
-- Z13 Ubuntu Tailscale: z13-linux / 100.91.245.35.
-- Prefer LAN SSH while Tailscale SSH requires an extra web check.
-- Before host-specific changes, verify hostname, whoami, and 	ailscale ip -4.
-- Expected Z13 Ubuntu identity: hostname Z13, user madpharmy, Tailscale IP 100.91.245.35.
-- Codex CLI and VS Code are installed on Z13 Ubuntu. Do not print, copy, or commit Codex auth files.
-- Do not reboot machines or change firmware boot order unless Peter explicitly asks for that exact action.
-<!-- OPENCLAW-FLEET-INSTRUCTIONS:END -->
 
